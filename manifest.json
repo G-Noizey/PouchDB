@@ -1,0 +1,16 @@
+{
+  "name": "PouchDB App Offline",
+  "short_name": "PouchDBApp",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1E3A8A",
+  "theme_color": "#2563EB",
+  "description": "App PouchDB con modo offline Only Cache",
+  "icons": [
+    {
+      "src": "./icons/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

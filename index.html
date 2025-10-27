@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PouchDB Mobile PWA</title>
+
+  <!-- 📱 PWA -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="apple-touch-icon" href="./icons/180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PouchDB App">
+
+  <!-- 🎨 Estilos -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+</head>
+
+<body>
+  <main class="container">
+    <fieldset>
+      <legend>🧩 PouchDB Form</legend>
+
+      <p><input id="name" placeholder="Enter your name" /></p>
+      <p><input id="age" type="number" placeholder="Enter your age" /></p>
+      <p><input id="email" type="email" placeholder="Enter your email" /></p>
+      <p><button id="submit">Guardar</button></p>
+    </fieldset>
+
+    <div class="actions">
+      <button id="btnList">📋 Listar Personas</button>
+    </div>
+
+    <section id="output">
+      <h3>Registros guardados:</h3>
+      <ul id="personList"></ul>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/pouchdb@9.0.0/dist/pouchdb.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    // 📦 Registro del Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('✅ Service Worker registrado:', reg.scope))
+          .catch(err => console.log('❌ Error al registrar SW:', err));
+      });
+    }
+  </script>
+</body>
+</html>
